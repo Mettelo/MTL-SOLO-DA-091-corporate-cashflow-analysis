@@ -1,0 +1,6 @@
+test_id,check,expected,actual,status,evidence,action
+T1,"Exactly six unique company-year rows; fiscal period documented.","Pass","","NOT_RUN","",""
+T2,"Check two cash flow and two balance sheet values against the filings.","Pass","","NOT_RUN","",""
+T3,"FCF equals CFO less positive capex; current ratio and conversion are null for invalid denominators.","Pass","","NOT_RUN","",""
+T4,"No quarterly values or duplicate comparative filings included.","Pass","","NOT_RUN","",""
+T5,"All dollar units and fiscal year-ends consistent; no unsupported investment recommendation.","Pass","","NOT_RUN","",""
