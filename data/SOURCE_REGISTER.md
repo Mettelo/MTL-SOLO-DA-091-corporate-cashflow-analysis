@@ -4,8 +4,8 @@
 
 | Local filename | Official source |
 |---|---|
-| `walmart.json` | [Open/download](https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json) |
-| `target.json` | [Open/download](https://data.sec.gov/api/xbrl/companyfacts/CIK0000027419.json) |
+| `walmart.json` | [Save file / open](https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json) |
+| `target.json` | [Save file / open](https://data.sec.gov/api/xbrl/companyfacts/CIK0000027419.json) |
 
 **Publisher page:** [Source and documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
 
@@ -23,3 +23,6 @@ Open each direct URL, save the JSON (Ctrl+S). If SEC rejects the browser request
 
 
 Publisher source page checked 31 December 2026. Direct URLs are published links or documented API queries; file payload/availability must still be smoke-tested by owner. No representation of full binary verification is made. Fallback is for the same source/cohort, not interchangeable data.
+
+
+For browser previews or API responses, follow the [download and save-to-file instructions](DOWNLOAD_GUIDE.md).
