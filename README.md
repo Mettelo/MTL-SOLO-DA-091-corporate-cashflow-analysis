@@ -33,10 +33,10 @@ Open each direct URL, save the JSON (Ctrl+S). If SEC rejects the browser request
 
 **Licence and attribution:** SEC EDGAR public financial factual data; cite the issuer, filing accession and SEC. Do not reproduce entire issuer reports, branding or copyrighted narrative. https://www.sec.gov/about/privacy-information
 
-**Data readiness (31 December 2026):** SOURCE ROUTE IDENTIFIED — original payload has not been downloaded or opened in this workspace. Before participant release, Mettelo should validate the download/import and optionally upload a fixed source pack.
+**Data readiness (31 December 2026):** SOURCE ROUTE IDENTIFIED — official JSON response was observed; full original payload has not been saved or imported in this workspace. Before participant release, Mettelo should validate the download/import and optionally upload a fixed source pack.
 
 
-Read [download guide](data/DOWNLOAD_GUIDE.md) before importing. If the file is unavailable, follow the fallback above and contact Mettelo only if both routes fail; do not invent the dataset. Raw data goes in `data/raw/`. For Excel, use Data > Get Data > From JSON, expand facts/us-gaap then units/USD; or enter six rows manually from audited statements with provenance. Excel-only is acceptable.
+Read [download guide](data/DOWNLOAD_GUIDE.md) and [data access verification](data/ACCESS_VERIFICATION.md) before importing. If the file is unavailable, follow the fallback above and contact Mettelo only if both routes fail; do not invent the dataset. Raw data goes in `data/raw/`. For Excel, use Data > Get Data > From JSON, expand facts/us-gaap then units/USD; or enter six rows manually from audited statements with provenance. Excel-only is acceptable.
 
 ## 3. Questions to answer
 
