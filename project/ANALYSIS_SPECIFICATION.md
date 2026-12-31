@@ -1,58 +1,35 @@
-# Analysis specification — Corporate Cash Flow and Liquidity Review
+# Analytical requirements — Corporate Cash Flow and Liquidity Review
 
-## Decision
-Flag negative free cash flow, current ratio below 1, and cash conversion below 1 when net income is positive. Rank by number of flags, then lower current ratio and lower cash conversion; nulls cannot count as flags. If none flagged, choose the largest documented deterioration in a ratio. Prioritise one company-period, explain why and request two financial line-item reconciliations. Flags are illustrative internal screening rules, not financial-health determinations.
+## Assignment
+Produce a comparative cash-flow and liquidity assessment that allows the director to identify the retailer and reporting period that most warrants further treasury investigation. The recommendation must distinguish a weak financial indicator from evidence of actual financial distress.
 
-## Walkthrough
-1. Create an Excel table with the six period ends and columns from clean_header.csv. Filter SEC JSON by fact tag, period end, USD and 10-K; use actual end date, not SEC fy metadata alone. For balance-sheet instant facts use only end; for flows verify start/end annual duration.
-2. Record the selected tag and accession for each metric; if net income is not available under NetIncomeLoss use a documented matching consolidated net-income tag and prove the statement value. Review SEC 10-Ks: Walmart https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm and Target https://www.sec.gov/Archives/edgar/data/27419/000002741925000091/a2024_annualxreportxfinal.pdf .
-3. Calculate in Excel: =[@cfo]-[@capex], =[@current_assets]-[@current_liabilities], =IF([@current_liabilities]>0,[@current_assets]/[@current_liabilities],NA()), =IF([@net_income]>0,[@cfo]/[@net_income],NA()); export unavailable values blank. Use previous row within company only for YoY.
-4. Plot CFO and income grouped by company and comparison_year; FCF trend and current ratio trend; note periods, USD and Target 53-week year.
+## Scope
+Three comparable reporting periods ending in 2023, 2024 and 2025: Walmart FY2023–25 (31 January each year); Target FY2022–24 (28 January 2023, 3 February 2024 and 1 February 2025). Use consolidated, annual USD figures; acknowledge Target's 53-week year. No share-price forecasts or investment recommendations.
 
-**Illustrative calculation (fictional):** If CFO is $120m and capex $30m, FCF = $90m; if current assets are $80m and liabilities $100m, current ratio = 0.8.
+## Requirements
+1. Compare net income with net cash from operating activities (CFO) across the six company-periods. Identify the largest divergence and explain what information is needed to investigate it.
+2. Assess free cash flow (CFO less capital expenditure), working capital (current assets less current liabilities), current ratio and cash conversion (CFO/net income where meaningful).
+3. Evaluate annual movements within each retailer and compare ratios across comparable period ends; distinguish absolute cash generation from differences in company scale.
+4. Identify the company-period warranting further review, supported by the actual indicators and a comparison against other periods. Explain the limitations of using screening thresholds such as a current ratio below 1.
 
-## Output contract
-| ID | Required files | Specific acceptance evidence |
-|---|---|---|
-| D1 | `docs/01-discovery/requirements.md`, `data/metadata/SOURCE_MANIFEST.md`, `data/source_manifest.csv` | Stakeholder, decision, Q1–Q5, scope/field mapping; filenames, source/version, retrieval date, size/hash, row counts, five source checks and licence/portal access. |
-| D2 | Editable `analysis/analysis.xlsx`, `analysis/analysis.ipynb` or `analysis/analysis.sql`; `data/processed/clean_data.csv`; `docs/02-implementation/method_log.md` | Reproducible from approved source, grain one company × fiscal year; all filters/formulas/exclusion logic documented. |
-| D3 | `outputs/summary.csv`, `outputs/source_fact_trace.csv`, `outputs/review_priority.csv`, `outputs/data_quality.csv`, `outputs/quality_log.csv`, `outputs/report.pdf` or `outputs/report.md` | Exactly specified headers/rows and all five questions answered quantitatively. Three required visuals (below) and source/period/units/denominators labelled. |
-| D4 | `docs/03-validation/test_results.csv`, `docs/03-validation/source_spot_checks.csv` | T1–T5 expected, actual, evidence, pass/fail/blocked and disposition; ≥5 independent checks, no unresolved material issue. |
-| D5 | `docs/04-handover/recommendation.md` | Apply stated prioritisation rule; actual value, comparator, linked evidence, owner, next step, due date or timeframe, follow-up metric and limitation for each proposed review. |
-| D6 | `submission/FINAL_SUBMISSION.md`, `CONTRIBUTIONS.md` | Assigned delivery repository under Mettelo, exact final commit SHA/tag, artifact links, source/AI disclosure and repeatability instructions. |
+## Expected evidence
+### Deliverable 1 — Consolidated financial analysis
+- A consolidated financial comparison covering all six company-periods. Include issuer, fiscal year, period end, net income, CFO, capital expenditure, current assets and current liabilities, together with calculated cash and liquidity indicators.
+- Provide source references for the five financial inputs per period (30 fact references), including filing accession and statement or fact location. Preserve units and document any restatement or mapping choice.
 
-### Exact CSV outputs
+Acceptable format: an editable workbook, SQL project, notebook/script, BI model, or equivalent working analysis with accessible supporting data or source references.
 
-| Path | Columns in order | Grain/required coverage |
-|---|---|---|
-| `data/processed/clean_data.csv` | `company,fy,period_end,net_income,cfo,capex,current_assets,current_liabilities,filing_accession` | one company × fiscal year |
-| `outputs/summary.csv` | `company,fy,period_end,comparison_year,net_income,cfo,capex,free_cash_flow,working_capital,current_ratio,cash_conversion,cfo_minus_net_income,fcf_yoy_change,working_capital_yoy_change,flag_count,review_flag` | six comparable company-periods |
-| `outputs/source_fact_trace.csv` | `company,fy,period_end,metric,tag,value_usd,accession,filing_url,filed_date,statement_location` | 30 metric rows (5 × 6 periods), with each fact's actual accession; separate filings may supply facts. |
-| `outputs/review_priority.csv` | `company,comparison_year,flag_count,current_ratio,cash_conversion,review_reason,required_evidence` | Six scored periods; one selected priority in recommendation. |
-| `outputs/data_quality.csv` | `check_id,input_count,retained_count,excluded_count,missing_count,reason,unit` | One row per meaningful filter or quality check; don't add overlapping counts. |
-| `outputs/quality_log.csv` | `check_id,issue,affected_rows,action,evidence` | One row per material issue or empty header if none. |
-| `docs/03-validation/source_spot_checks.csv` | `check_id,source_file,source_locator,metric,expected,actual,status,evidence` | At least five independent checks. |
+### Deliverable 2 — Cash flow and liquidity review
+- An executive-facing financial review showing cash generation versus earnings, movements in free cash flow and working capital, and current ratio/cash conversion comparisons. Include a comparative view covering both retailers and all period ends.
+- Explain the material movements and identify any weak or deteriorating indicators with figures and context. The reader should be able to identify the period of concern without opening the working file.
 
-Use blank CSV cells for not available, not zero. Record units: percentages as proportions unless header says pct/pp; `*_pp` is percentage-point number, `*_pct` is percentage number. Do not round before calculation; display in suitable units, with rounding noted.
+Acceptable format: dashboard, analytical report or presentation, with supporting figures/tables and an accessible export or preview if the authoring platform requires a licence or login.
 
-### Decision pack
-- One-page decision summary, followed by methods, data quality and limitations (2–4 pages total or equivalent Markdown).
-- Chart 1: Clustered CFO vs net income (six periods, USD m).
-- Chart 2: FCF and YoY trend by issuer (USD m).
-- Chart 3: Current ratio and cash conversion by comparable period (ratios, 1 reference line).
-- Each conclusion links to a relevant table/chart and numerical result, with scope/denominator.
-- Provide editable source, not screenshot-only. Supporting tables must be exports of the analysis or traceable calculations.
+### Deliverable 3 — Treasury investigation recommendation
+- A treasury review recommendation identifying one company-period, two financial line items or reconciliation questions for further investigation, the numerical evidence supporting the selection, and the information that would be needed before drawing a stronger conclusion.
 
-## Questions
-Q1. Which company-period reports the lowest FCF and how does size affect cross-company comparison?
+Acceptable format: concise action brief, written recommendations or a clearly labelled recommendation section within Deliverable 2. The three outcomes must be identifiable; they need not be three separate files.
 
-Q2. Where is the largest CFO minus net income gap and what is the cash conversion ratio?
+You may use any suitable analytical or reporting tools, including Excel, Power BI, Tableau, SQL, Python, R, Google Sheets, or a combination. A dashboard is not mandatory if an analytical report communicates the required evidence clearly. No specific language, software licence, dashboard layout or file format is prescribed. The submitted analytical work must be editable or reproducible with the chosen tools; a screenshot alone is not sufficient.
 
-Q3. Which periods are below the 1.0 current-ratio screening threshold?
-
-Q4. What are the annual FCF and working-capital changes for each issuer?
-
-Q5. Which company-period should treasury investigate, and which two statement line items need explanation?
-
-## Validation
-See [acceptance criteria](ACCEPTANCE_CRITERIA.md).
+The example headers in templates/ are optional structures. Preserve the analytical meaning and coverage of the deliverables, not a particular CSV header order.

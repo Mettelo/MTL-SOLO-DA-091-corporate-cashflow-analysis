@@ -1,3 +1,3 @@
-# Outputs
+# Decision product and recommendation (optional folder)
 
-Follow [exact output contract](../project/DELIVERABLES.md). Required: summary.csv (`company,fy,period_end,comparison_year,net_income,cfo,capex,free_cash_flow,working_capital,current_ratio,cash_conversion,cfo_minus_net_income,fcf_yoy_change,working_capital_yoy_change,flag_count,review_flag`), `outputs/source_fact_trace.csv`, `outputs/review_priority.csv`, data_quality.csv, quality_log.csv, report.pdf or report.md. Three charts: Clustered CFO vs net income (six periods, USD m); FCF and YoY trend by issuer (USD m); Current ratio and cash conversion by comparable period (ratios, 1 reference line). Supporting CSVs have exact schemas and coverage; no empty placeholder result tables except genuinely zero exceptions.
+Place your stakeholder-facing dashboard/report/presentation and recommendation here, or link to their accessible location. Provide reviewable evidence and exports as necessary. Follow [deliverables](../project/DELIVERABLES.md); the optional template files illustrate possible evidence tables, not mandatory separate exports.

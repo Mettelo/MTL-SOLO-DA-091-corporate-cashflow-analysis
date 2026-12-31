@@ -1,3 +1,3 @@
-# Processed data
+# Processed data (optional folder)
 
-Create `clean_data.csv` after the documented transformations. Grain: one company × fiscal year. Header: `company,fy,period_end,net_income,cfo,capex,current_assets,current_liabilities,filing_accession`. Preserve raw input and record exclusions. Do not treat empty templates as input.
+Keep reusable processed data or evidence tables here if the data licence and privacy constraints permit. A workbook, BI model, database or code-based transformation is also acceptable; document the input sources and how the results can be reproduced. Do not commit restricted or personal data.

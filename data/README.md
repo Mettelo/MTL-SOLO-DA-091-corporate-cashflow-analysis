@@ -1,25 +1,5 @@
-# Data
+# Data access
 
-## Exact input files
+Use the company-facts JSON records from SEC EDGAR. Select annual 10-K facts for the stated period ends; use `NetIncomeLoss` (or a documented equivalent), `NetCashProvidedByUsedInOperatingActivities`, `PaymentsToAcquirePropertyPlantAndEquipment`, `AssetsCurrent` and `LiabilitiesCurrent`, together with accession, filing date, unit and period. For flows, confirm the annual duration; for balance-sheet values, confirm the period-end date. If JSON fails, use the audited statements from EDGAR and record the same five facts with filing references.
 
-| Local filename | Official source |
-|---|---|
-| `walmart.json` | [Open/download](https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json) |
-| `target.json` | [Open/download](https://data.sec.gov/api/xbrl/companyfacts/CIK0000027419.json) |
-
-**Publisher page:** [Source and documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
-
-**Fallback:** [Publisher or documented alternative](https://www.sec.gov/edgar/search/)
-
-**Expected size/scope:** Two company-facts JSON files, potentially several MB each; only six annual observations needed.
-
-Open each direct URL, save the JSON (Ctrl+S). If SEC rejects the browser request, use EDGAR Search by company name, filter 10-K, and take the audited consolidated cash flow and balance sheet line items for the comparable period-end dates in project brief (Walmart FY2023–25; Target FY2022–24); save your transcribed values and filing accession/URL. Respect SEC fair access; no automated bulk collection.
-
-**Required data fields:** entity name; us-gaap NetIncomeLoss (or documented equivalent), NetCashProvidedByUsedInOperatingActivities, PaymentsToAcquirePropertyPlantAndEquipment, AssetsCurrent, LiabilitiesCurrent; units USD; start/end, filed, form, accn, fp, fy.
-
-**Licence and attribution:** SEC EDGAR public financial factual data; cite the issuer, filing accession and SEC. Do not reproduce entire issuer reports, branding or copyrighted narrative. https://www.sec.gov/about/privacy-information
-
-**Data readiness (31 December 2026):** SOURCE ROUTE IDENTIFIED — official JSON response was observed; full original payload has not been saved or imported in this workspace. Before participant release, Mettelo should validate the download/import and optionally upload a fixed source pack.
-
-
-Never edit the original files. Process a separate copy in data/processed. Record actual download date, source revision, row counts, SHA-256 where possible and any transformations in [source manifest](source_manifest.csv).
+[Exact download guide](DOWNLOAD_GUIDE.md) · [Source register](SOURCE_REGISTER.md) · [Access verification](ACCESS_VERIFICATION.md). Data status is recorded separately. Source manifest and processed-data folders are optional working structures; provenance and actual input validation remain required.

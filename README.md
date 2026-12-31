@@ -1,109 +1,83 @@
 # Corporate Cash Flow and Liquidity Review
 
-**Project:** MTL-SOLO-DA-091 · **Solo** · Finance · FP&A analyst · **Level:** beginner–intermediate · **Estimated effort:** 8–12 hours
+**Project:** MTL-SOLO-DA-091 · **Solo project**  
+**Career focus:** Financial analyst / FP&A analyst · **Stakeholder:** Finance Director
 
-## 1. The problem you will solve
-You are a solo analyst reporting to the **Finance Director** in a simulated commission using real published data.
+## Business context and problem statement
 
-The Finance Director can fund one targeted treasury review this quarter. The consolidated annual statements of two retailers show profits but do not establish which period has cash conversion, capital spending or short-term liquidity concerns. Build a like-for-like three-period diagnostic, distinguish absolute dollar scale from ratio signals, and identify the one company-period whose underlying accounts need review.
+The finance team is preparing its annual review of two large US retailers: Walmart and Target. The director has income statements, cash-flow statements and balance sheets but no consolidated view of whether reported earnings are converting into cash, whether capital expenditure is reducing available cash, or whether short-term obligations are adequately covered. The two retailers use different fiscal-year labels, so an unaligned comparison could lead to the wrong conclusion.
 
-**Decision and success outcome:** Flag negative free cash flow, current ratio below 1, and cash conversion below 1 when net income is positive. Rank by number of flags, then lower current ratio and lower cash conversion; nulls cannot count as flags. If none flagged, choose the largest documented deterioration in a ratio. Prioritise one company-period, explain why and request two financial line-item reconciliations. Flags are illustrative internal screening rules, not financial-health determinations.
+## Your assignment
 
-**Scope:** Walmart FY2023, FY2024, FY2025 (31 Jan 2023/2024/2025) and Target FY2022, FY2023, FY2024 (28 Jan 2023, 3 Feb 2024, 1 Feb 2025), matched by calendar year of period end (2023–2025). Target's 2023 fiscal year has 53 weeks. USD consolidated annual only, filings dated no later than 31 Dec 2026; no investment advice.
+Produce a comparative cash-flow and liquidity assessment that allows the director to identify the retailer and reporting period that most warrants further treasury investigation. The recommendation must distinguish a weak financial indicator from evidence of actual financial distress.
 
-## 2. Get your data before analysis
+**Scope:** Three comparable reporting periods ending in 2023, 2024 and 2025: Walmart FY2023–25 (31 January each year); Target FY2022–24 (28 January 2023, 3 February 2024 and 1 February 2025). Use consolidated, annual USD figures; acknowledge Target's 53-week year. No share-price forecasts or investment recommendations.
 
+## Data and resources
 
-## Exact input files
+**Data availability:** The official source is identified; the exact downloaded payload is still pending validation by Mettelo. Use the approved data pack once available or the specified official download if accessible. If neither opens, report the issue before starting.
 
-| Local filename | Official source |
+| Save as | Download / source |
 |---|---|
 | `walmart.json` | [Open/download](https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json) |
 | `target.json` | [Open/download](https://data.sec.gov/api/xbrl/companyfacts/CIK0000027419.json) |
 
-**Publisher page:** [Source and documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
+Use the company-facts JSON records from SEC EDGAR. Select annual 10-K facts for the stated period ends; use `NetIncomeLoss` (or a documented equivalent), `NetCashProvidedByUsedInOperatingActivities`, `PaymentsToAcquirePropertyPlantAndEquipment`, `AssetsCurrent` and `LiabilitiesCurrent`, together with accession, filing date, unit and period. For flows, confirm the annual duration; for balance-sheet values, confirm the period-end date. If JSON fails, use the audited statements from EDGAR and record the same five facts with filing references.
 
-**Fallback:** [Publisher or documented alternative](https://www.sec.gov/edgar/search/)
+**Publisher:** [Source and documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) · **Alternative access:** [Publisher or documented alternative](https://www.sec.gov/edgar/search/). [Detailed download guide](data/DOWNLOAD_GUIDE.md) · [Source/access status](data/ACCESS_VERIFICATION.md).
 
-**Expected size/scope:** Two company-facts JSON files, potentially several MB each; only six annual observations needed. Match period end year, not issuer fiscal-year label; see project brief.
+**Attribution and handling:** SEC EDGAR public financial factual data; cite the issuer, filing accession and SEC. Do not reproduce entire issuer reports, branding or copyrighted narrative. https://www.sec.gov/about/privacy-information Keep restricted or large original inputs outside the delivery repository; provide source links or an approved accessible data path instead.
 
-Open each direct URL, save the JSON (Ctrl+S). If SEC rejects the browser request, use EDGAR Search by company name, filter 10-K, and take the audited consolidated cash flow and balance sheet line items for the exact comparable period-end dates specified in the project brief (Walmart FY2023–25; Target FY2022–24); save your transcribed values and filing accession/URL. Respect SEC fair access; no automated bulk collection.
+## Analytical requirements
 
-**Required data fields:** entity name; us-gaap NetIncomeLoss (or documented equivalent), NetCashProvidedByUsedInOperatingActivities, PaymentsToAcquirePropertyPlantAndEquipment, AssetsCurrent, LiabilitiesCurrent; units USD; start/end, filed, form, accn, fp, fy.
+Your approach is your decision. Your work must address the following questions and evidence requirements:
 
-**Licence and attribution:** SEC EDGAR public financial factual data; cite the issuer, filing accession and SEC. Do not reproduce entire issuer reports, branding or copyrighted narrative. https://www.sec.gov/about/privacy-information
+1. Compare net income with net cash from operating activities (CFO) across the six company-periods. Identify the largest divergence and explain what information is needed to investigate it.
+2. Assess free cash flow (CFO less capital expenditure), working capital (current assets less current liabilities), current ratio and cash conversion (CFO/net income where meaningful).
+3. Evaluate annual movements within each retailer and compare ratios across comparable period ends; distinguish absolute cash generation from differences in company scale.
+4. Identify the company-period warranting further review, supported by the actual indicators and a comparison against other periods. Explain the limitations of using screening thresholds such as a current ratio below 1.
 
-**Data readiness (31 December 2026):** SOURCE ROUTE IDENTIFIED — official JSON response was observed; full original payload has not been saved or imported in this workspace. Before participant release, Mettelo should validate the download/import and optionally upload a fixed source pack.
+## Tools and approach
 
+You may use any suitable analytical or reporting tools, including Excel, Power BI, Tableau, SQL, Python, R, Google Sheets, or a combination. A dashboard is not mandatory if an analytical report communicates the required evidence clearly. No specific language, software licence, dashboard layout or file format is prescribed. The submitted analytical work must be editable or reproducible with the chosen tools; a screenshot alone is not sufficient.
 
+## Expected deliverables
 
+### Deliverable 1 — Consolidated financial analysis
+- A consolidated financial comparison covering all six company-periods. Include issuer, fiscal year, period end, net income, CFO, capital expenditure, current assets and current liabilities, together with calculated cash and liquidity indicators.
+- Provide source references for the five financial inputs per period (30 fact references), including filing accession and statement or fact location. Preserve units and document any restatement or mapping choice.
 
-Follow [exact download and access guide](data/DOWNLOAD_GUIDE.md) and [data access verification](data/ACCESS_VERIFICATION.md). Open approved files, inspect five source rows/cells, record provenance and source fields, then start analysis. Do not use an unapproved substitute. 
+Acceptable format: an editable workbook, SQL project, notebook/script, BI model, or equivalent working analysis with accessible supporting data or source references.
 
-## 3. Business questions
-Q1. Which company-period reports the lowest FCF and how does size affect cross-company comparison?
+### Deliverable 2 — Cash flow and liquidity review
+- An executive-facing financial review showing cash generation versus earnings, movements in free cash flow and working capital, and current ratio/cash conversion comparisons. Include a comparative view covering both retailers and all period ends.
+- Explain the material movements and identify any weak or deteriorating indicators with figures and context. The reader should be able to identify the period of concern without opening the working file.
 
-Q2. Where is the largest CFO minus net income gap and what is the cash conversion ratio?
+Acceptable format: dashboard, analytical report or presentation, with supporting figures/tables and an accessible export or preview if the authoring platform requires a licence or login.
 
-Q3. Which periods are below the 1.0 current-ratio screening threshold?
+### Deliverable 3 — Treasury investigation recommendation
+- A treasury review recommendation identifying one company-period, two financial line items or reconciliation questions for further investigation, the numerical evidence supporting the selection, and the information that would be needed before drawing a stronger conclusion.
 
-Q4. What are the annual FCF and working-capital changes for each issuer?
+Acceptable format: concise action brief, written recommendations or a clearly labelled recommendation section within Deliverable 2. The three outcomes must be identifiable; they need not be three separate files.
 
-Q5. Which company-period should treasury investigate, and which two statement line items need explanation?
+## Acceptance criteria
 
-## 4. How to complete it
-1. Create an Excel table with the six period ends and columns from clean_header.csv. Filter SEC JSON by fact tag, period end, USD and 10-K; use actual end date, not SEC fy metadata alone. For balance-sheet instant facts use only end; for flows verify start/end annual duration.
-2. Record the selected tag and accession for each metric; if net income is not available under NetIncomeLoss use a documented matching consolidated net-income tag and prove the statement value. Review SEC 10-Ks: Walmart https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm and Target https://www.sec.gov/Archives/edgar/data/27419/000002741925000091/a2024_annualxreportxfinal.pdf .
-3. Calculate in Excel: =[@cfo]-[@capex], =[@current_assets]-[@current_liabilities], =IF([@current_liabilities]>0,[@current_assets]/[@current_liabilities],NA()), =IF([@net_income]>0,[@cfo]/[@net_income],NA()); export unavailable values blank. Use previous row within company only for YoY.
-4. Plot CFO and income grouped by company and comparison_year; FCF trend and current ratio trend; note periods, USD and Target 53-week year.
+The project is complete when all three outcomes are present and the following evidence can be reviewed:
 
-Illustrative example (fictional numbers): If CFO is $120m and capex $30m, FCF = $90m; if current assets are $80m and liabilities $100m, current ratio = 0.8.
+- The six reporting periods are aligned by end year, not issuer FY label; figures are from annual consolidated filings and denominated consistently in USD.
+- Each financial input is traceable to an appropriate filing; duplicate facts and quarterly values are not counted. At least five representative values are checked against source documentation.
+- All calculated indicators and year-on-year changes reconcile to the financial inputs; unavailable or inappropriate ratios are explicitly marked, not forced to zero.
+- The decision product presents the evidence behind the review priority and acknowledges size differences and the 53-week period; it does not present a treasury review flag as a credit or investment conclusion.
+- The chosen approach is reproducible or auditable from accessible working files and sources; key figures in the decision product match the analysis. Record representative independent source checks and material limitations in a location the reviewer can identify.
+- The submission is accessible to authorised Mettelo reviewers, and no unauthorised personal/restricted material or fabricated result is included.
 
-Tools: Excel/Power Query, Python or SQL; one reproducible approach is sufficient. Power BI optional. [Detailed analysis/output specification](project/ANALYSIS_SPECIFICATION.md) and [local build guide](project/LOCAL_BUILD_GUIDE.md).
+## How to submit
 
-## 5. Deliverables
-| ID | Required files | Specific acceptance evidence |
-|---|---|---|
-| D1 | `docs/01-discovery/requirements.md`, `data/metadata/SOURCE_MANIFEST.md`, `data/source_manifest.csv` | Stakeholder, decision, Q1–Q5, scope/field mapping; filenames, source/version, retrieval date, size/hash, row counts, five source checks and licence/portal access. |
-| D2 | Editable `analysis/analysis.xlsx`, `analysis/analysis.ipynb` or `analysis/analysis.sql`; `data/processed/clean_data.csv`; `docs/02-implementation/method_log.md` | Reproducible from approved source, grain one company × fiscal year; all filters/formulas/exclusion logic documented. |
-| D3 | `outputs/summary.csv`, `outputs/source_fact_trace.csv`, `outputs/review_priority.csv`, `outputs/data_quality.csv`, `outputs/quality_log.csv`, `outputs/report.pdf` or `outputs/report.md` | Exactly specified headers/rows and all five questions answered quantitatively. Three required visuals (below) and source/period/units/denominators labelled. |
-| D4 | `docs/03-validation/test_results.csv`, `docs/03-validation/source_spot_checks.csv` | T1–T5 expected, actual, evidence, pass/fail/blocked and disposition; ≥5 independent checks, no unresolved material issue. |
-| D5 | `docs/04-handover/recommendation.md` | Apply stated prioritisation rule; actual value, comparator, linked evidence, owner, next step, due date or timeframe, follow-up metric and limitation for each proposed review. |
-| D6 | `submission/FINAL_SUBMISSION.md`, `CONTRIBUTIONS.md` | Assigned delivery repository under Mettelo, exact final commit SHA/tag, artifact links, source/AI disclosure and repeatability instructions. |
+1. Accept the Mettelo GitHub organisation invitation. Open your assigned delivery repository under [Mettelo](https://github.com/orgs/Mettelo/repositories), or create a **private repository owned by Mettelo** if you have permission. Recommended name: `MTL-SOLO-DA-091-<github-username>`. Use the assigned name if provided. If you cannot select Mettelo as owner, request provisioning rather than using a personal namespace.
+2. Complete the analysis in your delivery repository, not in this master challenge. Organise your work so a reviewer can locate the three deliverables, source references, calculations and evidence. The provided folders and CSV headers are optional starting points, not a requirement to create separate files for every check.
+3. Include a clear README in your delivery repository with the problem, tools used, source and version/access details, how to reproduce or inspect the analysis, links to the three deliverables, and any limitations or external/AI assistance. Commit your authored work; do not commit restricted or personal source data. Tag the final commit `v1.0-mettelo-submission`.
+4. Submit the repository URL, tag and final commit SHA through the designated Mettelo submission channel; ensure Mettelo reviewers can access all necessary materials. See [submission guide](submission/SUBMISSION_GUIDE.md).
 
-### Exact CSV outputs
+---
 
-| Path | Columns in order | Grain/required coverage |
-|---|---|---|
-| `data/processed/clean_data.csv` | `company,fy,period_end,net_income,cfo,capex,current_assets,current_liabilities,filing_accession` | one company × fiscal year |
-| `outputs/summary.csv` | `company,fy,period_end,comparison_year,net_income,cfo,capex,free_cash_flow,working_capital,current_ratio,cash_conversion,cfo_minus_net_income,fcf_yoy_change,working_capital_yoy_change,flag_count,review_flag` | six comparable company-periods |
-| `outputs/source_fact_trace.csv` | `company,fy,period_end,metric,tag,value_usd,accession,filing_url,filed_date,statement_location` | 30 metric rows (5 × 6 periods), with each fact's actual accession; separate filings may supply facts. |
-| `outputs/review_priority.csv` | `company,comparison_year,flag_count,current_ratio,cash_conversion,review_reason,required_evidence` | Six scored periods; one selected priority in recommendation. |
-| `outputs/data_quality.csv` | `check_id,input_count,retained_count,excluded_count,missing_count,reason,unit` | One row per meaningful filter or quality check; don't add overlapping counts. |
-| `outputs/quality_log.csv` | `check_id,issue,affected_rows,action,evidence` | One row per material issue or empty header if none. |
-| `docs/03-validation/source_spot_checks.csv` | `check_id,source_file,source_locator,metric,expected,actual,status,evidence` | At least five independent checks. |
-
-Use blank CSV cells for not available, not zero. Record units: percentages as proportions unless header says pct/pp; `*_pp` is percentage-point number, `*_pct` is percentage number. Do not round before calculation; display in suitable units, with rounding noted.
-
-### Decision pack
-- One-page decision summary, followed by methods, data quality and limitations (2–4 pages total or equivalent Markdown).
-- Chart 1: Clustered CFO vs net income (six periods, USD m).
-- Chart 2: FCF and YoY trend by issuer (USD m).
-- Chart 3: Current ratio and cash conversion by comparable period (ratios, 1 reference line).
-- Each conclusion links to a relevant table/chart and numerical result, with scope/denominator.
-- Provide editable source, not screenshot-only. Supporting tables must be exports of the analysis or traceable calculations.
-
-## 6. Acceptance criteria
-- T1: Exactly 6 unique company-periods; end dates match scope and comparison_year = year(period_end) (Target labels differ).
-- T2: Exactly five financial inputs per period, 30 traced facts; filter annual durations (52/53 weeks or fiscal year), instant values at correct date; no duplicate selected tags.
-- T3: Recompute FCF, working capital, ratio, conversion and CFO−income; absolute monetary tolerance $1 at source scale (or documented rounding); ratios within 0.0001; zero/negative unsuitable denominators null.
-- T4: Four within-company YoY results for each change metric; first period null; ratio-based flags recompute exactly.
-- T5: Five independently traced statement values including both firms and both statement types; no unqualified dollar-scale comparison or investment conclusion.
-
-Use [full acceptance criteria](project/ACCEPTANCE_CRITERIA.md), [assessment rubric](project/ASSESSMENT_RUBRIC.md) and validation log. Data ready, all D1–D6, correct checks, traceability and own Mettelo delivery repository are mandatory. Material errors block sign-off.
-
-## 7. Submit your work
-Create/use your assigned **private repository under the Mettelo GitHub organisation** (recommended naming pattern `MTL-SOLO-DA-091-<github-username>`, unless assigned another name). Never commit your solution to this master challenge. Accept invitation, select owner Mettelo, upload authored files, commit and tag `v1.0-mettelo-submission`. If organisation permission is missing, request provisioning. Submit exact URL, tag and final SHA using the designated Mettelo submission channel. Full [submission guide](submission/SUBMISSION_GUIDE.md) and [final submission template](submission/FINAL_SUBMISSION.md).
-
-## 8. Project navigation
-[Getting started](project/GETTING_STARTED.md) · [Project brief](project/PROJECT_BRIEF.md) · [Data download](data/DOWNLOAD_GUIDE.md) · [Analysis specification](project/ANALYSIS_SPECIFICATION.md) · [Deliverables](project/DELIVERABLES.md) · [Acceptance](project/ACCEPTANCE_CRITERIA.md) · [Submission](submission/SUBMISSION_GUIDE.md)
+[Project brief](project/PROJECT_BRIEF.md) · [Deliverables](project/DELIVERABLES.md) · [Assessment rubric](project/ASSESSMENT_RUBRIC.md) · [Data access](data/DOWNLOAD_GUIDE.md) · [Submission guide](submission/SUBMISSION_GUIDE.md)

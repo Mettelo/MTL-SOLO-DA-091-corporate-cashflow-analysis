@@ -1,15 +1,8 @@
-# Tests
+# Analytical validation
 
-Run structural check with `python scripts/check_inputs.py` from repo root. It is not a substitute for analytical validation. Perform and record:
+- The six reporting periods are aligned by end year, not issuer FY label; figures are from annual consolidated filings and denominated consistently in USD.
+- Each financial input is traceable to an appropriate filing; duplicate facts and quarterly values are not counted. At least five representative values are checked against source documentation.
+- All calculated indicators and year-on-year changes reconcile to the financial inputs; unavailable or inappropriate ratios are explicitly marked, not forced to zero.
+- The decision product presents the evidence behind the review priority and acknowledges size differences and the 53-week period; it does not present a treasury review flag as a credit or investment conclusion.
 
-T1 — Exactly six unique company-year rows; fiscal period documented.
-
-T2 — Check two cash flow and two balance sheet values against the filings.
-
-T3 — FCF equals CFO less positive capex; current ratio and conversion are null for invalid denominators.
-
-T4 — No quarterly values or duplicate comparative filings included.
-
-T5 — All dollar units and fiscal year-ends consistent; no unsupported investment recommendation.
-
-Record five independent source spot checks and document any discrepancy before submission.
+Use checks appropriate to your tool; the optional input-check script confirms structural access only, not analytical correctness. Record sufficient representative checks, reconcile critical metrics and disclose unresolved issues.
