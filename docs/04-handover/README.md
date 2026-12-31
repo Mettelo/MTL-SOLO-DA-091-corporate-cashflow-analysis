@@ -1,5 +1,5 @@
 # Handover
 
-Present the decision: Prioritise one company-year for deeper review and specify the cash-flow or liquidity signal to investigate.
+Create recommendation.md here. Apply the project rule: Flag negative free cash flow, current ratio below 1, and cash conversion below 1 when net income is positive. Rank by number of flags, then lower current ratio and lower cash conversion; nulls cannot count as flags. If none flagged, choose the largest documented deterioration in a ratio. Prioritise one company-period, explain why and request two financial line-item reconciliations. Flags are illustrative internal screening rules, not financial-health determinations.
 
-Include one-page executive summary, 2–3 evidence-based actions, owners, timeframes, follow-up KPI and data limitations. Explain how a successor reruns analysis.
+Each action gives actual result, denominator, comparator, linked chart/table, review owner, next step, time horizon, follow-up metric and evidence limitation. Do not invent findings or improvement targets.

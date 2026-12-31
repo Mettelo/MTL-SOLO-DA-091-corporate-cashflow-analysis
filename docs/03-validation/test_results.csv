@@ -1,6 +1,6 @@
 test_id,check,expected,actual,status,evidence,action
-T1,"Exactly six unique company-year rows; fiscal period documented.","Pass","","NOT_RUN","",""
-T2,"Check two cash flow and two balance sheet values against the filings.","Pass","","NOT_RUN","",""
-T3,"FCF equals CFO less positive capex; current ratio and conversion are null for invalid denominators.","Pass","","NOT_RUN","",""
-T4,"No quarterly values or duplicate comparative filings included.","Pass","","NOT_RUN","",""
-T5,"All dollar units and fiscal year-ends consistent; no unsupported investment recommendation.","Pass","","NOT_RUN","",""
+T1,"Exactly 6 unique company-periods; end dates match scope and comparison_year = year(period_end) (Target labels differ).","Exactly 6 unique company-periods; end dates match scope and comparison_year = year(period_end) (Target labels differ).","","NOT_RUN","",""
+T2,"Exactly five financial inputs per period, 30 traced facts; filter annual durations (52/53 weeks or fiscal year), instant values at correct date; no duplicate selected tags.","Exactly five financial inputs per period, 30 traced facts; filter annual durations (52/53 weeks or fiscal year), instant values at correct date; no duplicate selected tags.","","NOT_RUN","",""
+T3,"Recompute FCF, working capital, ratio, conversion and CFO−income; absolute monetary tolerance $1 at source scale (or documented rounding); ratios within 0.0001; zero/negative unsuitable denominators null.","Recompute FCF, working capital, ratio, conversion and CFO−income; absolute monetary tolerance $1 at source scale (or documented rounding); ratios within 0.0001; zero/negative unsuitable denominators null.","","NOT_RUN","",""
+T4,"Four within-company YoY results for each change metric; first period null; ratio-based flags recompute exactly.","Four within-company YoY results for each change metric; first period null; ratio-based flags recompute exactly.","","NOT_RUN","",""
+T5,"Five independently traced statement values including both firms and both statement types; no unqualified dollar-scale comparison or investment conclusion.","Five independently traced statement values including both firms and both statement types; no unqualified dollar-scale comparison or investment conclusion.","","NOT_RUN","",""

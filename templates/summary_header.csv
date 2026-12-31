@@ -1,1 +1,1 @@
-company,fy,cfo,free_cash_flow,working_capital,current_ratio,cash_conversion,review_flag
+company,fy,period_end,comparison_year,net_income,cfo,capex,free_cash_flow,working_capital,current_ratio,cash_conversion,cfo_minus_net_income,fcf_yoy_change,working_capital_yoy_change,flag_count,review_flag

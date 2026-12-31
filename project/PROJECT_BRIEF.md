@@ -1,30 +1,33 @@
 # Project brief — Corporate Cash Flow and Liquidity Review
 
-Commissioner: Finance Director. An investment committee needs a comparable view of cash generation and short-term liquidity across two US retailers before deciding which company warrants a deeper treasury review. Reported profit alone is insufficient.
+## Commission and problem
+**Your role:** Finance · FP&A analyst. You are the solo analyst reporting to the **Finance Director** in a simulated commission using authentic published data.
 
-## Decision
-Prioritise one company-year for deeper review and specify the cash-flow or liquidity signal to investigate.
+The Finance Director can fund one targeted treasury review this quarter. The consolidated annual statements of two retailers show profits but do not establish which period has cash conversion, capital spending or short-term liquidity concerns. Build a like-for-like three-period diagnostic, distinguish absolute dollar scale from ratio signals, and identify the one company-period whose underlying accounts need review.
 
-## Scope and boundaries
-Walmart and Target; fiscal years 2023–2025 as named in annual filings; USD; annual consolidated figures only. Do not compare nominal quarter totals or forecast returns.
+## Decision and outcome
+Flag negative free cash flow, current ratio below 1, and cash conversion below 1 when net income is positive. Rank by number of flags, then lower current ratio and lower cash conversion; nulls cannot count as flags. If none flagged, choose the largest documented deterioration in a ratio. Prioritise one company-period, explain why and request two financial line-item reconciliations. Flags are illustrative internal screening rules, not financial-health determinations.
 
-## Requirements
-Q1 — Which entity/year has the weakest FCF?
+## In scope
+Walmart FY2023, FY2024, FY2025 (31 Jan 2023/2024/2025) and Target FY2022, FY2023, FY2024 (28 Jan 2023, 3 Feb 2024, 1 Feb 2025), matched by calendar year of period end (2023–2025). Target's 2023 fiscal year has 53 weeks. USD consolidated annual only, filings dated no later than 31 Dec 2026; no investment advice.
 
-Q2 — Where does profit diverge from CFO?
+Out of scope: work requiring team members, paid services or production infrastructure, unapproved data substitution, fabricated outcomes, and unsupported causal or individual-level conclusions. The dataset represents the specified published source, not a real engagement with its publisher.
 
-Q3 — Which entity has the strongest or weakest current ratio?
+## Required business questions
+Q1. Which company-period reports the lowest FCF and how does size affect cross-company comparison?
 
-Q4 — How have FCF and working capital changed across years?
+Q2. Where is the largest CFO minus net income gap and what is the cash conversion ratio?
 
-Q5 — What should treasury investigate first and why?
+Q3. Which periods are below the 1.0 current-ratio screening threshold?
 
-## Required method
-1. Identify the annual period end from each 10-K; filter USD, form 10-K, annual duration for flows; instant dates for balance sheet values.
-2. Remove comparative duplicates by company, tag and period; pick the latest filing through 31 Dec 2026; confirm 6 rows against statements; treat capex as positive cash outflow.
-3. Compute free cash flow = CFO − capex; working capital = current assets − current liabilities; current ratio = CA/CL; cash conversion = CFO/net income when net income > 0.
-4. Compare year-on-year and between retailers; flag negative FCF, current ratio < 1 or CFO/net income < 1 as screening signals, not investment conclusions.
-5. Chart CFO vs net income, FCF by year and current ratio; prioritise a follow-up with source-backed evidence.
+Q4. What are the annual FCF and working-capital changes for each issuer?
 
-## Acceptance
-See [criteria](ACCEPTANCE_CRITERIA.md) and [deliverables](DELIVERABLES.md).
+Q5. Which company-period should treasury investigate, and which two statement line items need explanation?
+
+## How to work
+1. Create an Excel table with the six period ends and columns from clean_header.csv. Filter SEC JSON by fact tag, period end, USD and 10-K; use actual end date, not SEC fy metadata alone. For balance-sheet instant facts use only end; for flows verify start/end annual duration.
+2. Record the selected tag and accession for each metric; if net income is not available under NetIncomeLoss use a documented matching consolidated net-income tag and prove the statement value. Review SEC 10-Ks: Walmart https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm and Target https://www.sec.gov/Archives/edgar/data/27419/000002741925000091/a2024_annualxreportxfinal.pdf .
+3. Calculate in Excel: =[@cfo]-[@capex], =[@current_assets]-[@current_liabilities], =IF([@current_liabilities]>0,[@current_assets]/[@current_liabilities],NA()), =IF([@net_income]>0,[@cfo]/[@net_income],NA()); export unavailable values blank. Use previous row within company only for YoY.
+4. Plot CFO and income grouped by company and comparison_year; FCF trend and current ratio trend; note periods, USD and Target 53-week year.
+
+See [calculation and output specification](ANALYSIS_SPECIFICATION.md), [deliverables](DELIVERABLES.md), [acceptance criteria](ACCEPTANCE_CRITERIA.md) and [data download guide](../data/DOWNLOAD_GUIDE.md).
